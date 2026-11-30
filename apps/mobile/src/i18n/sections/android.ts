@@ -25,3 +25,13 @@ export const androidEn: Partial<Record<MobileKey, string>> = {
     "The file goes back to how it was before the Bot changed it. Confirm with your fingerprint or screen lock first.",
   endpointsBiometricHint: "Turning on or widening a scope needs your fingerprint or screen lock.",
 };
+
+export const androidRu: Partial<Record<MobileKey, string>> = {
+  faceTitle: "Подтвердите действие отпечатком пальца или кодом блокировки",
+  faceSetting: "Проверять отпечаток пальца или код блокировки перед опасными действиями",
+  retryFiles: "Также будут восстановлены {count} файлов до состояния на момент этого сообщения. Перед восстановлением подтвердите действие отпечатком пальца или кодом блокировки.",
+  widenNote: "Перед расширением разрешений потребуется подтвердить действие отпечатком пальца или кодом блокировки",
+  changesDesktop: "Нажмите на файл, чтобы посмотреть построчные изменения и его содержимое. Перед восстановлением подтвердите действие отпечатком пальца или кодом блокировки.",
+  restoreHint: "Файл будет возвращён к состоянию до изменений Bot. Перед восстановлением подтвердите действие отпечатком пальца или кодом блокировки.",
+  endpointsBiometricHint: "Для включения разрешения или расширения его области действия потребуется отпечаток пальца или код блокировки.",
+};
