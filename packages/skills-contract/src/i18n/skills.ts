@@ -1049,3 +1049,11 @@ export const skillsEn: { [K in keyof typeof skillsZh]: string } = {
   "skills.message.paramSeparator": ", ",
   "skills.message.defaultValue": "use the default",
 };
+
+// Russian messages that share the same protocol-defined import limits.
+export const skillImportLimitsRu = {
+  "skills.error.skill_import_too_large": `Общий размер пакета навыка превышает ${mb(SKILL_IMPORT_MAX_BYTES)}.`,
+  "skills.error.skill_import_file_too_large": `Размер одного из файлов пакета навыка превышает ${mb(SKILL_IMPORT_FILE_MAX_BYTES)}; удалите его и повторите импорт.`,
+  "skills.error.skill_import_too_many_files": `Количество файлов в пакете навыка превышает ${SKILL_IMPORT_MAX_FILES.toLocaleString("ru-RU")}.`,
+  "skills.link.sizeUnknown": `Размер станет известен только во время загрузки; она остановится при превышении ${mb(SKILL_IMPORT_MAX_BYTES)} или лимита файлов (${SKILL_IMPORT_MAX_FILES.toLocaleString("ru-RU")}).`,
+} satisfies Partial<Record<keyof typeof skillsZh, string>>;
