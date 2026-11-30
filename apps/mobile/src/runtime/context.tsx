@@ -158,6 +158,7 @@ export function MobileProvider({ children }: { children: ReactNode }) {
         return;
       }
       await current.setForeground(AppState.currentState === "active");
+      // RemoteSessionUpdateSchema still accepts zh/en only; native service text reads languageRef directly.
       current.setLanguage(languageRef.current === "ru" ? "en" : languageRef.current);
       if (!disposed) setRuntime(current);
       else await release();
