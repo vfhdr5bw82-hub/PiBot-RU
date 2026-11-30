@@ -7,9 +7,12 @@ import { credentialsRu, secretRu } from "@pibot/credentials-contract/i18n";
 import { computerUseRu } from "@pibot/computer-use-contract/i18n";
 import { providersRu } from "@pibot/models-contract/i18n";
 import { remoteRu } from "@pibot/remote-contract/i18n";
+import { routineProposalsRu, routinesRu } from "@pibot/routines-contract/i18n";
 import type { TranslationTable } from "./zh.ts";
 
 const overrides = {
+  ...routinesRu,
+  ...routineProposalsRu,
   ...externalAgentsRu,
   ...mediaRu,
   ...officeRu,

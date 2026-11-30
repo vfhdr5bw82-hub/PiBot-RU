@@ -4,5 +4,6 @@
  * the same keys (the aggregate's `satisfies TranslationTable` checks it).
  */
 export { routinesEn } from "./en.ts";
-export { routineProposalsEn, routineProposalsZh } from "./proposals.ts";
+export { routineProposalsEn, routineProposalsRu, routineProposalsZh } from "./proposals.ts";
 export { routinesZh } from "./zh.ts";
+export { routinesRu } from "./ru.ts";

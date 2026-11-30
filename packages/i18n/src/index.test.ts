@@ -6,6 +6,7 @@ import { mediaEn, mediaRu } from "@pibot/images-contract/i18n";
 import { officeEn, officeRu } from "@pibot/office-contract/i18n";
 import { providersEn, providersRu } from "@pibot/models-contract/i18n";
 import { remoteEn, remoteRu } from "@pibot/remote-contract/i18n";
+import { routineProposalsEn, routineProposalsRu, routinesEn, routinesRu } from "@pibot/routines-contract/i18n";
 import { createTranslator, en, resolveLanguage, ru, t, zh } from "./index.ts";
 
 function expectRussianCatalog<T extends Record<string, string>>(
@@ -68,6 +69,16 @@ describe("office Russian translations", () => {
 describe("provider Russian translations", () => {
   it("covers every provider string and preserves interpolation variables", () => {
     expectRussianCatalog(providersEn, providersRu);
+  });
+});
+
+describe("routine Russian translations", () => {
+  it("covers every routine and proposal string and preserves interpolation variables", () => {
+    expectRussianCatalog(routinesEn, routinesRu);
+    expectRussianCatalog(routineProposalsEn, routineProposalsRu);
+    for (const [key, value] of Object.entries({ ...routinesRu, ...routineProposalsRu })) {
+      expect(ru[key as keyof typeof ru]).toBe(value);
+    }
   });
 });
 
