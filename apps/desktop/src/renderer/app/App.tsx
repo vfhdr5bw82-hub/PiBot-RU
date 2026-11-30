@@ -1,4 +1,4 @@
-import { en, zh } from "@pibot/i18n";
+import { en, ru, zh } from "@pibot/i18n";
 import { useNavigation, useRpc, useSettings, useT, useWorkspace } from "@pibot/renderer-kit";
 import { RoutineOverlay, routineTarget } from "@pibot/routines/ui";
 import { TeamOverlays } from "@pibot/teams/ui";
@@ -37,7 +37,7 @@ import { TeamsPorts } from "./teams-ports.tsx";
 import { WorkspacesPorts } from "./workspaces-ports.tsx";
 
 // The live tree already loaded the full tables; the cached cover reads the same strings.
-const startupLabels = { zh: pickStartupLabels(zh), en: pickStartupLabels(en) };
+const startupLabels = { zh: pickStartupLabels(zh), en: pickStartupLabels(en), ru: pickStartupLabels(ru) };
 
 // These surfaces are opened after the first screen. Keeping them out of the initial module graph
 // lets the cached/live chat paint while their chunks remain available on first use.
