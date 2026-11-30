@@ -6,48 +6,71 @@ interface PopupState {
   bots: { id: string; name: string | null }[];
 }
 
-const zh = navigator.language.toLowerCase().startsWith("zh");
-const t = zh
-  ? {
-      checking: "检查中",
-      connected: "已连接",
-      missing: "未找到 Pi Bot",
-      closed: "未连接",
-      idle: "现在没有 Bot 在这个浏览器里工作。",
-      missingTitle: "没有找到 Pi Bot",
-      missingBody:
-        "请把 Pi Bot 更新到 0.1.0 或更新版本并打开，在「设置 › 浏览器」选「优先用你的浏览器」，然后重试连接。",
-      closedTitle: "还没连上 Pi Bot",
-      closedBody: "请确认 Pi Bot 已打开，然后重试连接。",
-      bot: "Bot",
-      stop: "停止",
-      stopping: "已停止",
-      accessTitle: "需要允许访问网站",
-      accessBody:
-        "Firefox 默认不让扩展读取网页。允许后，Bot 才能在这个浏览器里读页面、点击和填写。",
-      allow: "允许",
-      retry: "重试连接",
-    }
-  : {
-      checking: "Checking",
-      connected: "Connected",
-      missing: "Pi Bot not found",
-      closed: "Disconnected",
-      idle: "No Bot is working in this browser right now.",
-      missingTitle: "Pi Bot was not found",
-      missingBody:
-        "Open Pi Bot 0.1.0 or later, choose “Prefer your browser” in Settings › Browser, then retry.",
-      closedTitle: "Pi Bot is not connected",
-      closedBody: "Make sure Pi Bot is open, then retry the connection.",
-      bot: "Bot",
-      stop: "Stop",
-      stopping: "Stopped",
-      accessTitle: "Allow access to websites",
-      accessBody:
-        "Firefox keeps extensions from reading pages until you allow it. Bots need it to read, click and type in this browser.",
-      allow: "Allow",
-      retry: "Retry connection",
-    };
+const locale = navigator.language.toLowerCase();
+const language = locale.startsWith("zh") ? "zh" : locale.startsWith("ru") ? "ru" : "en";
+const t =
+  language === "zh"
+    ? {
+        checking: "检查中",
+        connected: "已连接",
+        missing: "未找到 Pi Bot",
+        closed: "未连接",
+        idle: "现在没有 Bot 在这个浏览器里工作。",
+        missingTitle: "没有找到 Pi Bot",
+        missingBody:
+          "请把 Pi Bot 更新到 0.1.0 或更新版本并打开，在「设置 › 浏览器」选「优先用你的浏览器」，然后重试连接。",
+        closedTitle: "还没连上 Pi Bot",
+        closedBody: "请确认 Pi Bot 已打开，然后重试连接。",
+        bot: "Bot",
+        stop: "停止",
+        stopping: "已停止",
+        accessTitle: "需要允许访问网站",
+        accessBody:
+          "Firefox 默认不让扩展读取网页。允许后，Bot 才能在这个浏览器里读页面、点击和填写。",
+        allow: "允许",
+        retry: "重试连接",
+      }
+    : language === "ru"
+      ? {
+          checking: "Проверка",
+          connected: "Подключено",
+          missing: "Pi Bot не найден",
+          closed: "Нет подключения",
+          idle: "Сейчас ни один бот не работает в этом браузере.",
+          missingTitle: "Pi Bot не найден",
+          missingBody:
+            "Откройте Pi Bot версии 0.1.0 или новее, в разделе «Настройки › Браузер» выберите «Предпочитать браузер», затем повторите подключение.",
+          closedTitle: "Нет подключения к Pi Bot",
+          closedBody: "Убедитесь, что Pi Bot запущен, затем повторите подключение.",
+          bot: "Бот",
+          stop: "Остановить",
+          stopping: "Остановлен",
+          accessTitle: "Разрешите доступ к сайтам",
+          accessBody:
+            "Firefox по умолчанию запрещает расширениям читать страницы. После разрешения боты смогут просматривать страницы, нажимать кнопки и вводить текст в этом браузере.",
+          allow: "Разрешить",
+          retry: "Повторить подключение",
+        }
+      : {
+          checking: "Checking",
+          connected: "Connected",
+          missing: "Pi Bot not found",
+          closed: "Disconnected",
+          idle: "No Bot is working in this browser right now.",
+          missingTitle: "Pi Bot was not found",
+          missingBody:
+            "Open Pi Bot 0.1.0 or later, choose “Prefer your browser” in Settings › Browser, then retry.",
+          closedTitle: "Pi Bot is not connected",
+          closedBody: "Make sure Pi Bot is open, then retry the connection.",
+          bot: "Bot",
+          stop: "Stop",
+          stopping: "Stopped",
+          accessTitle: "Allow access to websites",
+          accessBody:
+            "Firefox keeps extensions from reading pages until you allow it. Bots need it to read, click and type in this browser.",
+          allow: "Allow",
+          retry: "Retry connection",
+        };
 
 // The app's tokens switch on data-theme; the popup follows the system setting.
 const dark = matchMedia("(prefers-color-scheme: dark)");
@@ -56,7 +79,7 @@ const applyTheme = () => {
 };
 applyTheme();
 dark.addEventListener("change", applyTheme);
-document.documentElement.lang = zh ? "zh" : "en";
+document.documentElement.lang = language;
 
 const statusNode = document.querySelector<HTMLElement>("[data-status]");
 const statusText = document.querySelector<HTMLElement>("[data-status-text]");
