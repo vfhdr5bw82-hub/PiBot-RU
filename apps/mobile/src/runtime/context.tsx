@@ -66,7 +66,7 @@ export function useStatusText() {
 export function useSharedText() {
   const language = useLanguage();
   // Shared contract catalogs currently support English and Chinese; phone-owned copy uses ru.
-  return createTranslator(language === "ru" ? "en" : language);
+  return createTranslator(language);
 }
 export function useRuntime() {
   const value = useContext(Context);
