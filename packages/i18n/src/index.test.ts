@@ -8,8 +8,8 @@ describe("remote Russian translations", () => {
     for (const key of Object.keys(remoteEn) as (keyof typeof remoteEn)[]) {
       expect(remoteRu[key].trim()).not.toBe("");
       expect(remoteRu[key]).not.toBe(remoteEn[key]);
-      expect(remoteRu[key].match(/\\{\\w+\\}/g)?.sort()).toEqual(
-        remoteEn[key].match(/\\{\\w+\\}/g)?.sort(),
+      expect(remoteRu[key].match(/\{\w+\}/g)?.sort()).toEqual(
+        remoteEn[key].match(/\{\w+\}/g)?.sort(),
       );
     }
   });
