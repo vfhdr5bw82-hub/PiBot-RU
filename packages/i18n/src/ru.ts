@@ -60,7 +60,7 @@ const overrides = {
   "brain.starting": "Запуск Pi Bot…",
   "chat.inputHint": "Введите сообщение…",
   "chat.noMoreHistory": "Начало истории",
-  "chat.placeholder": "Введите сообщение",
+  "chat.placeholder": "Напишите {name}…",
   "chat.send": "Отправить",
   "chat.sendOptions": "Варианты отправки",
   "chat.you": "Вы",
