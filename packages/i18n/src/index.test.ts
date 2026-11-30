@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { computerUseEn, computerUseRu } from "@pibot/computer-use-contract/i18n";
 import { providersEn, providersRu } from "@pibot/models-contract/i18n";
 import { remoteEn, remoteRu } from "@pibot/remote-contract/i18n";
 import { createTranslator, en, resolveLanguage, ru, t, zh } from "./index.ts";
@@ -11,6 +12,18 @@ describe("remote Russian translations", () => {
       expect(remoteRu[key]).not.toBe(remoteEn[key]);
       expect(remoteRu[key].match(/\{\w+\}/g)?.sort()).toEqual(
         remoteEn[key].match(/\{\w+\}/g)?.sort(),
+      );
+    }
+  });
+});
+
+describe("computer-use Russian translations", () => {
+  it("covers every computer-use string and preserves interpolation variables", () => {
+    expect(Object.keys(computerUseRu).sort()).toEqual(Object.keys(computerUseEn).sort());
+    for (const key of Object.keys(computerUseEn) as (keyof typeof computerUseEn)[]) {
+      expect(computerUseRu[key].trim()).not.toBe("");
+      expect(computerUseRu[key].match(/\{\w+\}/g)?.sort()).toEqual(
+        computerUseEn[key].match(/\{\w+\}/g)?.sort(),
       );
     }
   });
