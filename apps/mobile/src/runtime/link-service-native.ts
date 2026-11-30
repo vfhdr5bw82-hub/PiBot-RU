@@ -21,7 +21,10 @@ export function nativeLinkService(language: () => "zh" | "en" | "ru"): LinkServi
     update: (text) => android.updateLinkService(text.title, text.body, text.channel),
     stop: () => android.stopLinkService(),
     text(state, computerName) {
-      const t = (key: MobileKey) => {\n        const selected = language();\n        return (selected === "zh" ? zh : selected === "ru" ? ru : en)[key];\n      };
+      const t = (key: MobileKey) => {
+        const selected = language();
+        return (selected === "zh" ? zh : selected === "ru" ? ru : en)[key];
+      };
       return {
         title: t(
           state === "online"
