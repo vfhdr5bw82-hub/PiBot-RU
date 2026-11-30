@@ -130,8 +130,8 @@ export function createWindow(options: {
         );
       if (action === "labels") {
         // Loaded on demand: the window must not wait for both translation tables.
-        const { en, zh } = await import("@pibot/i18n");
-        return { zh: pickStartupLabels(zh), en: pickStartupLabels(en) };
+        const { en, zh, ru } = await import("@pibot/i18n");
+        return { zh: pickStartupLabels(zh), en: pickStartupLabels(en), ru: pickStartupLabels(ru) };
       }
       if (action === "read") return await snapshot.read();
       if (action === "save") {
