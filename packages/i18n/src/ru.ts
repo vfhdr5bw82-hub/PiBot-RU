@@ -3837,6 +3837,13 @@ const overrides = {
   "policy.axis.boundary": "Проверить границы безопасности",
   "policy.reason.external_agent_request": "Перед выполнением этого действия внешний агент должен получить ваше подтверждение.",
   "policy.reason.external_agent_explicit_always_required": "Этот внешний агент предлагает для этого действия только постоянное разрешение. Чтобы продолжить, явно выберите «Всегда разрешать» в настройках этого агента.",
+  "policy.axis.grant": "Проверить сохранённые разрешения",
+  "policy.axis.level": "Проверить уровень разрешения",
+  "policy.axis.danger": "Проверить опасность операции",
+  "policy.axis.connector": "Проверить доступ к подключению",
+  "policy.axis.secret": "Проверить использование секретов",
+  "policy.axis.yolo": "Проверить автоподтверждение",
+  "policy.axis.intrinsic": "Проверить встроенные ограничения безопасности",
 } satisfies Partial<TranslationTable>;
 
 export const ru: TranslationTable = { ...en, ...overrides };
