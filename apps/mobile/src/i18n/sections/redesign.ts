@@ -22,6 +22,8 @@ export const redesignZh = {
   followSystem: "跟随系统",
   langZh: "中文",
   langEn: "English",
+  langRu: "Russian",
+  langRu: "Русский",
   themeLight: "浅色",
   themeDark: "深色",
   displaySaveFailed: "没能保存这个选择，重启后会恢复成原来的设置。",
