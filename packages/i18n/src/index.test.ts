@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { credentialsEn, credentialsRu, secretEn, secretRu } from "@pibot/credentials-contract/i18n";
 import { computerUseEn, computerUseRu } from "@pibot/computer-use-contract/i18n";
+import { officeEn, officeRu } from "@pibot/office-contract/i18n";
 import { providersEn, providersRu } from "@pibot/models-contract/i18n";
 import { remoteEn, remoteRu } from "@pibot/remote-contract/i18n";
 import { createTranslator, en, resolveLanguage, ru, t, zh } from "./index.ts";
@@ -41,6 +42,12 @@ describe("credentials Russian translations", () => {
 describe("computer-use Russian translations", () => {
   it("covers every computer-use string and preserves interpolation variables", () => {
     expectRussianCatalog(computerUseEn, computerUseRu);
+  });
+});
+
+describe("office Russian translations", () => {
+  it("covers every office-document string and preserves interpolation variables", () => {
+    expectRussianCatalog(officeEn, officeRu);
   });
 });
 
