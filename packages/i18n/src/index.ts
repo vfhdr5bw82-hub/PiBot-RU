@@ -25,8 +25,8 @@ export function resolveLanguage(setting: LanguageSetting, systemLocale: string):
     : setting;
 }
 
-// Hermes on Android has no Intl.PluralRules (the phone crashed on every receipt line); zh has
-// no plural forms and en only distinguishes exactly 1.
+// Hermes on Android has no Intl.PluralRules (the phone crashed on every receipt line). Russian
+// categories use Intl when available; untranslated plural forms fall back to the English table.
 function pluralCategory(language: Language, count: number): string {
   if (typeof Intl !== "undefined" && typeof Intl.PluralRules === "function")
     return new Intl.PluralRules(language).select(count);
