@@ -39,6 +39,10 @@ describe("translations", () => {
     expect(english("tray.quit")).toBe("Quit");
     expect(russian("tray.quit")).toBe("Выйти");
     expect(russian("language.ru")).toBe("Русский");
+    expect(russian("remote.title")).toBe("Устройства");
+    expect(russian("remote.runnerControl.title")).toBe(
+      "Разрешить этому телефону управлять исполнителями, когда компьютер не в сети",
+    );
     expect(chinese("welcome.progress", { step: 0, total: 5 })).toBe("第 0 步，共 5 步");
     expect(t("welcome.progress", { step: 2, total: 5 })).toBe("Step 2 of 5");
     expect(russian("welcome.progress", { step: 2, total: 5 })).toBe("Шаг 2 из 5");
