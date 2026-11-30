@@ -8,12 +8,14 @@ import { computerUseRu } from "@pibot/computer-use-contract/i18n";
 import { providersRu } from "@pibot/models-contract/i18n";
 import { remoteRu } from "@pibot/remote-contract/i18n";
 import { routineProposalsRu, routinesRu } from "@pibot/routines-contract/i18n";
-import { connectionsRu, connectorSandboxRu } from "@pibot/plugins-contract/i18n";
+import { connectionDrawerRu, connectionsRu, connectorSandboxRu, knowledgeRu } from "@pibot/plugins-contract/i18n";
 import type { TranslationTable } from "./zh.ts";
 
 const overrides = {
   ...connectionsRu,
   ...connectorSandboxRu,
+  ...connectionDrawerRu,
+  ...knowledgeRu,
   ...routinesRu,
   ...routineProposalsRu,
   ...externalAgentsRu,

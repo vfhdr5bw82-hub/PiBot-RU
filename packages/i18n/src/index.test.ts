@@ -7,7 +7,7 @@ import { officeEn, officeRu } from "@pibot/office-contract/i18n";
 import { providersEn, providersRu } from "@pibot/models-contract/i18n";
 import { remoteEn, remoteRu } from "@pibot/remote-contract/i18n";
 import { routineProposalsEn, routineProposalsRu, routinesEn, routinesRu } from "@pibot/routines-contract/i18n";
-import { connectionsEn, connectionsRu, connectorSandboxEn, connectorSandboxRu } from "@pibot/plugins-contract/i18n";
+import { connectionDrawerEn, connectionDrawerRu, connectionsEn, connectionsRu, connectorSandboxEn, connectorSandboxRu, knowledgeEn, knowledgeRu } from "@pibot/plugins-contract/i18n";
 import { createTranslator, en, resolveLanguage, ru, t, zh } from "./index.ts";
 
 function expectRussianCatalog<T extends Record<string, string>>(
@@ -88,6 +88,16 @@ describe("connection Russian translations", () => {
     expectRussianCatalog(connectionsEn, connectionsRu);
     expectRussianCatalog(connectorSandboxEn, connectorSandboxRu);
     for (const [key, value] of Object.entries({ ...connectionsRu, ...connectorSandboxRu })) {
+      expect(ru[key as keyof typeof ru]).toBe(value);
+    }
+  });
+});
+
+describe("connection details and knowledge Russian translations", () => {
+  it("covers all connection detail and knowledge source strings", () => {
+    expectRussianCatalog(connectionDrawerEn, connectionDrawerRu);
+    expectRussianCatalog(knowledgeEn, knowledgeRu);
+    for (const [key, value] of Object.entries({ ...connectionDrawerRu, ...knowledgeRu })) {
       expect(ru[key as keyof typeof ru]).toBe(value);
     }
   });
