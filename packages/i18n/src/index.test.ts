@@ -35,6 +35,7 @@ describe("translations", () => {
     const english = createTranslator("en");
     const russian = createTranslator("ru");
     expect(chinese("tray.quit")).toBe("退出");
+    expect(chinese("language.ru")).toBe("Русский");
     expect(english("tray.quit")).toBe("Quit");
     expect(russian("tray.quit")).toBe("Выйти");
     expect(russian("language.ru")).toBe("Русский");
