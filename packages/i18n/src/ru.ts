@@ -1,5 +1,6 @@
 // Russian UI strings. Untranslated keys deliberately fall back to English until their section is reviewed.
 import { en } from "./en.ts";
+import { groupPlanLabelsRu } from "@pibot/teams-contract/i18n";
 import { skillImportLimitsRu } from "@pibot/skills-contract/i18n";
 import { externalAgentsRu } from "@pibot/external-agents-contract/i18n";
 import { mediaRu } from "@pibot/images-contract/i18n";
@@ -12,7 +13,8 @@ import { routineProposalsRu, routinesRu } from "@pibot/routines-contract/i18n";
 import { connectionDrawerRu, connectionsRu, connectorSandboxRu, knowledgeRu } from "@pibot/plugins-contract/i18n";
 import type { TranslationTable } from "./zh.ts";
 
-const overrides = {
+export const russianOverrides = {
+  ...groupPlanLabelsRu,
   // Russian file review, diffs, discard, commit and history.
   "changes.diff.office": "Изменений в документе: {count}; каждое можно отменить отдельно.",
   "changes.diff.officePartial": "Изменений в документе: {count}; из них можно отменить отдельно: {retractableCount}.",
@@ -1009,9 +1011,6 @@ const overrides = {
   "group.plan.summary.uncovered": "Не выполнено: {requirement}",
   "group.plan.summary.supplement": "Дополнительные проверки: пройдено {passed}/{total}. Выполнение требований см. в поэлементной проверке.",
   "group.plan.summary.supplementMissing": "Дополнительные проверки: нет результатов программной проверки",
-  "group.plan.repair.fix": "Исправить ошибки проверок",
-  "group.plan.repair.recheck": "Повторно проверить исправления",
-  "group.plan.step.untitled": "Шаг без названия",
   "group.plan.stepLine.passed": "Проверка пройдена",
   "group.plan.stepLine.skipped": "Пропущено вами",
   "group.plan.stepLine.autoSkipped": "Пропущено автоматически",
@@ -6676,4 +6675,4 @@ const overrides = {
   "browserDebug.requestConsent": "Однократно подтвердить запрос страницы: {site} · {kind}",
 } satisfies Partial<TranslationTable>;
 
-export const ru: TranslationTable = { ...en, ...overrides };
+export const ru: TranslationTable = { ...en, ...russianOverrides };

@@ -196,28 +196,38 @@ export const teamsEn: Record<keyof typeof teamsZh, string> = {
   "teams.done": "Got it",
 };
 
+// Shared by the Russian catalog and the plan-title formatter.
+export const groupPlanLabelsRu = {
+  "group.plan.step.untitled": "Шаг без названия",
+  "group.plan.repair.fix": "Исправить ошибки проверок",
+  "group.plan.repair.recheck": "Повторно проверить исправления",
+} satisfies Partial<typeof teamsEn>;
+
 type PlanTextKey = Extract<keyof typeof teamsZh, `group.plan.${string}`>;
 
 export function groupPlanText(
-  language: "zh" | "en",
+  language: "zh" | "en" | "ru",
   key: PlanTextKey,
   values: Readonly<Record<string, string | number>> = {},
 ) {
   const table = language === "zh" ? teamsZh : teamsEn;
+  const russian: Partial<Record<PlanTextKey, string>> = groupPlanLabelsRu;
   const singular = `${key}.one`;
   const template =
     values.count === 1 && Object.hasOwn(table, singular)
       ? table[singular as PlanTextKey]
       : table[key];
-  return template.replace(/\{(\w+)\}/g, (match, name: string) => String(values[name] ?? match));
+  const localized = language === "ru" ? (russian[key] ?? template) : template;
+  return localized.replace(/\{(\w+)\}/g, (match, name: string) => String(values[name] ?? match));
 }
 
-export function localizedPlanStepTitle(title: string | undefined, language: "zh" | "en") {
+export function localizedPlanStepTitle(title: string | undefined, language: "zh" | "en" | "ru") {
   if (!title) return groupPlanText(language, "group.plan.step.untitled");
   for (const key of ["group.plan.repair.fix", "group.plan.repair.recheck"] as const) {
     if (
       title === teamsZh[key] ||
       title === teamsEn[key] ||
+      title === groupPlanLabelsRu[key] ||
       title === `${teamsZh[key]} / ${teamsEn[key]}`
     )
       return groupPlanText(language, key);

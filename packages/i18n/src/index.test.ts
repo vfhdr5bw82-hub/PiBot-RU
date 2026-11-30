@@ -1,4 +1,17 @@
 import { describe, expect, it } from "vitest";
+import { connectorsEn } from "@pibot/plugins-contract/i18n";
+import { skillsEn, teachEn, workflowsEn } from "@pibot/skills-contract/i18n";
+import {
+  builtinEn,
+  localizedPlanStepTitle,
+  piHealthEn,
+  piManagerEn,
+  piSettingsEn,
+  teamsEn,
+} from "@pibot/teams-contract/i18n";
+import { videoEn } from "@pibot/videos-contract/i18n";
+import { changesEn, managedResourcesEn } from "@pibot/workspaces-contract/i18n";
+import { russianOverrides } from "./ru.ts";
 import { credentialsEn, credentialsRu, secretEn, secretRu } from "@pibot/credentials-contract/i18n";
 import { computerUseEn, computerUseRu } from "@pibot/computer-use-contract/i18n";
 import { externalAgentsEn, externalAgentsRu } from "@pibot/external-agents-contract/i18n";
@@ -155,5 +168,43 @@ describe("translations", () => {
     expect(t("models.testFailed", { reason: "$& {count} <script>" })).toBe(
       "Connection failed: $& {count} <script>",
     );
+  });
+});
+
+describe("explicit Russian catalog coverage", () => {
+  const catalogs = {
+    connectors: connectorsEn,
+    skills: skillsEn,
+    teach: teachEn,
+    workflows: workflowsEn,
+    builtin: builtinEn,
+    piHealth: piHealthEn,
+    piManager: piManagerEn,
+    piSettings: piSettingsEn,
+    teams: teamsEn,
+    video: videoEn,
+    changes: changesEn,
+    managedResources: managedResourcesEn,
+  };
+
+  for (const [section, catalog] of Object.entries(catalogs)) {
+    it(`covers ${section} without falling back to English`, () => {
+      for (const [key, english] of Object.entries(catalog)) {
+        const translation = ru[key as keyof typeof ru];
+        expect(Object.hasOwn(russianOverrides, key), key).toBe(true);
+        expect(translation.trim(), key).not.toBe("");
+        expect(translation.match(/\{\w+\}/g)?.sort(), key).toEqual(
+          english.match(/\{\w+\}/g)?.sort(),
+        );
+      }
+    });
+  }
+
+  it("localizes built-in plan step titles in Russian", () => {
+    expect(localizedPlanStepTitle(undefined, "ru")).toBe("Шаг без названия");
+    expect(localizedPlanStepTitle("Repair failed checks", "ru")).toBe("Исправить ошибки проверок");
+    expect(localizedPlanStepTitle("Recheck the repair", "ru")).toBe("Повторно проверить исправления");
+    expect(localizedPlanStepTitle("Custom step", "ru")).toBe("Custom step");
+    expect(localizedPlanStepTitle("Исправить ошибки проверок", "en")).toBe("Repair failed checks");
   });
 });
