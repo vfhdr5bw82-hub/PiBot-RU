@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { providersEn, providersRu } from "@pibot/models-contract/i18n";
 import { remoteEn, remoteRu } from "@pibot/remote-contract/i18n";
 import { createTranslator, en, resolveLanguage, ru, t, zh } from "./index.ts";
 
@@ -10,6 +11,18 @@ describe("remote Russian translations", () => {
       expect(remoteRu[key]).not.toBe(remoteEn[key]);
       expect(remoteRu[key].match(/\{\w+\}/g)?.sort()).toEqual(
         remoteEn[key].match(/\{\w+\}/g)?.sort(),
+      );
+    }
+  });
+});
+
+describe("provider Russian translations", () => {
+  it("covers every provider string and preserves interpolation variables", () => {
+    expect(Object.keys(providersRu).sort()).toEqual(Object.keys(providersEn).sort());
+    for (const key of Object.keys(providersEn) as (keyof typeof providersEn)[]) {
+      expect(providersRu[key].trim()).not.toBe("");
+      expect(providersRu[key].match(/\\{\\w+\\}/g)?.sort()).toEqual(
+        providersEn[key].match(/\\{\\w+\\}/g)?.sort(),
       );
     }
   });
