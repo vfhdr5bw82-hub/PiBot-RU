@@ -152,9 +152,7 @@ export function MobileProvider({ children }: { children: ReactNode }) {
       await mobileOwner.release();
     };
     const boot = async () => {
-      current = await mobileOwner.acquire(() =>
-        languageRef.current === "ru" ? "en" : languageRef.current,
-      );
+      current = await mobileOwner.acquire(() => languageRef.current);
       if (disposed) {
         await release();
         return;
