@@ -139,13 +139,15 @@ export function MobileProvider({ children }: { children: ReactNode }) {
       await mobileOwner.release();
     };
     const boot = async () => {
-      current = await mobileOwner.acquire(() => languageRef.current);
+      current = await mobileOwner.acquire(() =>
+        languageRef.current === "ru" ? "en" : languageRef.current,
+      );
       if (disposed) {
         await release();
         return;
       }
       await current.setForeground(AppState.currentState === "active");
-      current.setLanguage(languageRef.current);
+      current.setLanguage(languageRef.current === "ru" ? "en" : languageRef.current);
       if (!disposed) setRuntime(current);
       else await release();
     };
@@ -215,7 +217,7 @@ export function MobileProvider({ children }: { children: ReactNode }) {
     };
   }, [retry]);
   useEffect(() => {
-    runtime?.setLanguage(language);
+    runtime?.setLanguage(language === "ru" ? "en" : language);
   }, [runtime, language]);
   if (!runtime)
     return (
