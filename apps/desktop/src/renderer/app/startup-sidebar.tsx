@@ -8,7 +8,7 @@ import styles from "../features/sidebar/sidebar.module.css";
 import { CachedAvatar, CachedGroupAvatar } from "./startup-avatar.tsx";
 
 type Translate = StartupTranslate;
-type Language = "zh" | "en";
+type Language = "zh" | "en" | "ru";
 type Entry = StartupSnapshot["entries"][number];
 
 /** Same markup and classes as the live Sidebar / ConversationRow, without any data hooks. */
