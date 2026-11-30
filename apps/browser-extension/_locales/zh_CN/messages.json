@@ -1,4 +1,7 @@
 {
+  "extensionName": {
+    "message": "Pi Bot 浏览器"
+  },
   "extensionDescription": {
     "message": "将你的浏览器连接到 Pi Bot，让 Bot 使用你已有的登录状态工作。"
   }
