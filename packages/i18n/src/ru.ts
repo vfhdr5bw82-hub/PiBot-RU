@@ -1,5 +1,6 @@
 // Russian UI strings. Untranslated keys deliberately fall back to English until their section is reviewed.
 import { en } from "./en.ts";
+import { externalAgentsRu } from "@pibot/external-agents-contract/i18n";
 import { mediaRu } from "@pibot/images-contract/i18n";
 import { officeRu } from "@pibot/office-contract/i18n";
 import { credentialsRu, secretRu } from "@pibot/credentials-contract/i18n";
@@ -9,6 +10,7 @@ import { remoteRu } from "@pibot/remote-contract/i18n";
 import type { TranslationTable } from "./zh.ts";
 
 const overrides = {
+  ...externalAgentsRu,
   ...mediaRu,
   ...officeRu,
   ...credentialsRu,
