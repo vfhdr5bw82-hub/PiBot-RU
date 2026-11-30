@@ -22,7 +22,11 @@ const Context = createContext<MobileRuntime | null>(null);
 /** The phone's own choice, or the system language when it follows the system. */
 export function useLanguage() {
   const locales = useLocales();
-  const preference = useDisplay().prefs.language;\n  const systemLocale = locales[0]?.languageTag ?? "en";\n  if (preference === "ru") return "ru";\n  if (preference === "system" && systemLocale.toLowerCase().startsWith("ru")) return "ru";\n  return resolveLanguage(preference === "system" ? "system" : preference, systemLocale);
+  const preference = useDisplay().prefs.language;
+  const systemLocale = locales[0]?.languageTag ?? "en";
+  if (preference === "ru") return "ru";
+  if (preference === "system" && systemLocale.toLowerCase().startsWith("ru")) return "ru";
+  return resolveLanguage(preference, systemLocale);
 }
 export function useText() {
   const language = useLanguage();
@@ -53,7 +57,9 @@ export function useStatusText() {
   return (status: string) => t(keys[status] ?? "status");
 }
 export function useSharedText() {
-  return createTranslator(useLanguage());
+  const language = useLanguage();
+  // Shared contract catalogs currently support English and Chinese; phone-owned copy uses ru.
+  return createTranslator(language === "ru" ? "en" : language);
 }
 export function useRuntime() {
   const value = useContext(Context);
