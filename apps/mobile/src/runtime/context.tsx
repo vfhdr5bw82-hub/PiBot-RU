@@ -11,8 +11,8 @@ import {
   useSyncExternalStore,
 } from "react";
 import { AppState, Button, Platform, Text, View } from "react-native";
-import { en, formatText, type MobileKey, type TextVars, zh } from "../i18n/messages.ts";
-import { androidEn, androidZh } from "../i18n/sections/android.ts";
+import { en, formatText, type MobileKey, type TextVars, ru, zh } from "../i18n/messages.ts";
+import { androidEn, androidRu, androidZh } from "../i18n/sections/android.ts";
 import { useDisplay } from "../theme/display.tsx";
 import { useTheme } from "../theme/use-theme.ts";
 import { mobileOwner } from "./bootstrap.ts";
@@ -22,7 +22,7 @@ const Context = createContext<MobileRuntime | null>(null);
 /** The phone's own choice, or the system language when it follows the system. */
 export function useLanguage() {
   const locales = useLocales();
-  return resolveLanguage(useDisplay().prefs.language, locales[0]?.languageTag ?? "en");
+  const preference = useDisplay().prefs.language;\n  const systemLocale = locales[0]?.languageTag ?? "en";\n  if (preference === "ru") return "ru";\n  if (preference === "system" && systemLocale.toLowerCase().startsWith("ru")) return "ru";\n  return resolveLanguage(preference === "system" ? "system" : preference, systemLocale);
 }
 export function useText() {
   const language = useLanguage();
