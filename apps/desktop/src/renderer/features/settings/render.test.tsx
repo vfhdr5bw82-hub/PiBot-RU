@@ -90,13 +90,14 @@ beforeEach(() => {
 });
 
 describe("welcome and settings static rendering", () => {
-  it.each(["zh", "en"] as const)(
+  it.each(["zh", "en", "ru"] as const)(
     "renders welcome values, switches and five progress steps in %s",
     (language) => {
       context.language = language;
       const t = createTranslator(language);
       const html = render(<WelcomeFlow onDone={() => {}} />);
       expect(html).toContain(t("welcome.title"));
+      expect(html).toContain(t("language.ru"));
       for (const value of ["team", "local", "approval"] as const)
         expect(html).toContain(t(`welcome.value.${value}.title`));
       expect(html).toContain(t("welcome.progress", { step: 1, total: 5 }));
@@ -115,6 +116,7 @@ describe("welcome and settings static rendering", () => {
       expect(nav.match(/<button/g)).toHaveLength(7);
       expect(nav).toContain(t("settings.browser"));
       expect(nav).toContain(t("settings.general"));
+      expect(html).toContain(t("language.ru"));
       expect(nav).toContain(t("settings.models").replaceAll("&", "&amp;"));
       expect(html).toContain(t("setup.close"));
       // 登录这台电脑时 is a segmented choice; the live island, tray and proxy switches remain.
