@@ -5,6 +5,19 @@ import { providersEn, providersRu } from "@pibot/models-contract/i18n";
 import { remoteEn, remoteRu } from "@pibot/remote-contract/i18n";
 import { createTranslator, en, resolveLanguage, ru, t, zh } from "./index.ts";
 
+function expectRussianCatalog<T extends Record<string, string>>(
+  english: T,
+  russian: { [K in keyof T]: string },
+) {
+  expect(Object.keys(russian).sort()).toEqual(Object.keys(english).sort());
+  for (const key of Object.keys(english) as (keyof T)[]) {
+    expect(russian[key].trim()).not.toBe("");
+    expect(russian[key].match(/\{\w+\}/g)?.sort()).toEqual(
+      english[key].match(/\{\w+\}/g)?.sort(),
+    );
+  }
+}
+
 describe("remote Russian translations", () => {
   it("covers every remote interface key and preserves interpolation variables", () => {
     expect(Object.keys(remoteRu).sort()).toEqual(Object.keys(remoteEn).sort());
@@ -20,39 +33,20 @@ describe("remote Russian translations", () => {
 
 describe("credentials Russian translations", () => {
   it("covers every credential and access-token string and preserves interpolation variables", () => {
-    for (const [english, russian] of [[credentialsEn, credentialsRu], [secretEn, secretRu]] as const) {
-      expect(Object.keys(russian).sort()).toEqual(Object.keys(english).sort());
-      for (const key of Object.keys(english) as (keyof typeof english)[]) {
-        expect(russian[key].trim()).not.toBe("");
-        expect(russian[key].match(/\{\w+\}/g)?.sort()).toEqual(
-          english[key].match(/\{\w+\}/g)?.sort(),
-        );
-      }
-    }
+    expectRussianCatalog(credentialsEn, credentialsRu);
+    expectRussianCatalog(secretEn, secretRu);
   });
 });
 
 describe("computer-use Russian translations", () => {
   it("covers every computer-use string and preserves interpolation variables", () => {
-    expect(Object.keys(computerUseRu).sort()).toEqual(Object.keys(computerUseEn).sort());
-    for (const key of Object.keys(computerUseEn) as (keyof typeof computerUseEn)[]) {
-      expect(computerUseRu[key].trim()).not.toBe("");
-      expect(computerUseRu[key].match(/\{\w+\}/g)?.sort()).toEqual(
-        computerUseEn[key].match(/\{\w+\}/g)?.sort(),
-      );
-    }
+    expectRussianCatalog(computerUseEn, computerUseRu);
   });
 });
 
 describe("provider Russian translations", () => {
   it("covers every provider string and preserves interpolation variables", () => {
-    expect(Object.keys(providersRu).sort()).toEqual(Object.keys(providersEn).sort());
-    for (const key of Object.keys(providersEn) as (keyof typeof providersEn)[]) {
-      expect(providersRu[key].trim()).not.toBe("");
-      expect(providersRu[key].match(/\\{\\w+\\}/g)?.sort()).toEqual(
-        providersEn[key].match(/\\{\\w+\\}/g)?.sort(),
-      );
-    }
+    expectRussianCatalog(providersEn, providersRu);
   });
 });
 
