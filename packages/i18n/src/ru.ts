@@ -4482,6 +4482,9 @@ const overrides = {
   "audit.computerHandoff.declined": "Вы отказались выполнять шаг управления компьютером",
   "audit.computerHandoff.timeout": "Истекло время ожидания вашей помощи на шаге управления компьютером",
   "audit.computerHandoff.cancelled": "Шаг управления компьютером, ожидавший вас, отменён",
+  "browserDebug.secretUseConsent": "Однократно использовать секрет (без исходного значения): {sources}",
+  "browserDebug.revealConsent": "Получить ссылку на секрет: {site} · {kind} · {name} (без исходного значения)",
+  "browserDebug.requestConsent": "Однократно подтвердить запрос страницы: {site} · {kind}",
 } satisfies Partial<TranslationTable>;
 
 export const ru: TranslationTable = { ...en, ...overrides };
