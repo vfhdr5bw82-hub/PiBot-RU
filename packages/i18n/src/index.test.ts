@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { credentialsEn, credentialsRu, secretEn, secretRu } from "@pibot/credentials-contract/i18n";
 import { computerUseEn, computerUseRu } from "@pibot/computer-use-contract/i18n";
 import { providersEn, providersRu } from "@pibot/models-contract/i18n";
 import { remoteEn, remoteRu } from "@pibot/remote-contract/i18n";
@@ -13,6 +14,20 @@ describe("remote Russian translations", () => {
       expect(remoteRu[key].match(/\{\w+\}/g)?.sort()).toEqual(
         remoteEn[key].match(/\{\w+\}/g)?.sort(),
       );
+    }
+  });
+});
+
+describe("credentials Russian translations", () => {
+  it("covers every credential and access-token string and preserves interpolation variables", () => {
+    for (const [english, russian] of [[credentialsEn, credentialsRu], [secretEn, secretRu]] as const) {
+      expect(Object.keys(russian).sort()).toEqual(Object.keys(english).sort());
+      for (const key of Object.keys(english) as (keyof typeof english)[]) {
+        expect(russian[key].trim()).not.toBe("");
+        expect(russian[key].match(/\{\w+\}/g)?.sort()).toEqual(
+          english[key].match(/\{\w+\}/g)?.sort(),
+        );
+      }
     }
   });
 });
