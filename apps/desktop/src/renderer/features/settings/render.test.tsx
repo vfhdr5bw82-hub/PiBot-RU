@@ -1,4 +1,4 @@
-// Checks the desktop welcome and settings surfaces in both UI languages.
+// Checks the desktop welcome and settings surfaces in all supported UI languages.
 import { createTranslator, type Language } from "@pibot/i18n";
 import { ProviderForm, type Task } from "@pibot/models/ui";
 import type { Provider, Settings } from "@pibot/protocol";
@@ -106,7 +106,7 @@ describe("welcome and settings static rendering", () => {
       expect(html).not.toContain("WelcomeFlow (");
     },
   );
-  it.each(["zh", "en"] as const)(
+  it.each(["zh", "en", "ru"] as const)(
     "renders the settings destinations and a close action in %s",
     (language) => {
       context.language = language;
