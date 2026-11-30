@@ -42,6 +42,7 @@ function createOwner() {
           nativeLinkService(language),
         );
         try {
+          // The remote-session contract still accepts zh/en only; native service copy reads ru separately.
           runtime.setLanguage(language() === "ru" ? "en" : language());
           await runtime.setForeground(AppState.currentState === "active");
           await runtime.initialize();
