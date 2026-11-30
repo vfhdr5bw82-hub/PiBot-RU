@@ -1,8 +1,10 @@
 // Russian UI strings. Untranslated keys deliberately fall back to English until their section is reviewed.
 import { en } from "./en.ts";
+import { remoteRu } from "@pibot/remote-contract/i18n";
 import type { TranslationTable } from "./zh.ts";
 
 const overrides = {
+  ...remoteRu,
   "app.name": "Pi Bot",
   "common.back": "Назад",
   "common.continue": "Продолжить",
