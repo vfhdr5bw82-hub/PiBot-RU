@@ -2750,6 +2750,19 @@ const overrides = {
   "conversationImport.error.limit": "Файл или выбранные данные превышают лимит импорта. Выберите меньший локальный файл или вернитесь к списку диалогов и импортируйте меньше чатов за один раз.",
   "conversationImport.error.limitChatgpt": "Файл или его содержимое превышает лимит импорта. Распакуйте экспорт и выберите conversations.json. Если есть пронумерованные файлы, например conversations-000.json, импортируйте их по одному.",
   "conversationImport.error.limitClaude": "Файл или его содержимое превышает лимит импорта. Распакуйте экспорт и выберите conversations.json.",
+  "conversationImport.error.limitGemini": "Файл или его содержимое превышает лимит импорта. Распакуйте экспорт и выберите JSON-файл действий Gemini либо экспортируйте из Google Takeout только действия Gemini в формате JSON.",
+  "conversationImport.error.interrupted": "Импорт прерван.",
+  "conversationImport.error.internal": "Не удалось выполнить это действие. Повторите попытку.",
+  "conversationImport.error.memory_conflict": "Записи памяти изменились. Перед импортом проверьте их ещё раз.",
+  "conversationImport.error.memory_quota": "В выбранной области памяти достигнут лимит объёма.",
+  "conversationImport.error.distillation": "Локальное извлечение памяти не завершилось. Выключите эту функцию и повторите попытку.",
+  "conversationImport.error.project": "Не удалось изменить или восстановить файл проекта. Проверьте папку, изменения файла и ожидающие подтверждения.",
+  "conversationImport.error.project_review_changed": "Целевой файл или папка изменились. Ещё раз проверьте и подтвердите изменения заметок проекта.",
+  "conversationImport.error.unsupported": "Это устройство или файл не поддерживается для выбранного источника.",
+  "conversationImport.error.topicBusy": "Отменить этот импорт можно после завершения активных запусков в его темах.",
+  "conversationImport.error.busy": "Уже выполняется другой импорт или проверка. Попробуйте чуть позже.",
+  "conversationImport.error.expired": "Срок действия предпросмотра или проверки истёк. Вернитесь назад и выберите файл ещё раз.",
+  "conversationImport.error.selection": "Не удалось применить этот выбор. Проверьте выбранные параметры.",
 } satisfies Partial<TranslationTable>;
 
 export const ru: TranslationTable = { ...en, ...overrides };
