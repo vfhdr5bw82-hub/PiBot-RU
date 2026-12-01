@@ -21,7 +21,7 @@ const members = {
 // parses; anything else unreadable is treated as no cache by the store.
 export const StartupSnapshotSchema = z.strictObject({
   version: z.literal(1),
-  language: z.enum(["system", "zh", "en"]),
+  language: z.enum(["system", "zh", "en", "ru"]),
   theme: z.enum(["system", "light", "dark"]),
   entries: z
     .array(

@@ -17,19 +17,20 @@ import { redesignEn, redesignZh } from "./sections/redesign.ts";
 import { settingsEn, settingsZh } from "./sections/settings.ts";
 import { tasksEn, tasksZh } from "./sections/tasks.ts";
 import { todosEn, todosZh } from "./sections/todos.ts";
+import { ruOverrides } from "./ru-overrides.ts";
 
 export const nativePermissions = {
   localNetwork:
-    "Connect directly to your paired computer on the same Wi-Fi / 与同一 Wi-Fi 下已配对的电脑直接连接",
+    "Connect directly to your paired computer on the same Wi-Fi / 与同一 Wi-Fi 下已配对的电脑直接连接 / Напрямую подключаться к сопряжённому компьютеру в одной сети Wi-Fi",
   // The same camera also takes photos to send in a chat.
   camera:
-    "Scan your computer's pairing code and take photos to send to your Bots / 扫描电脑上的配对码，拍照发给 Bot",
-  unlock: "Unlock to confirm a sensitive action / 解锁以确认敏感操作",
-  photosAdd: "Save images from your conversations to Photos / 把对话里的图片存到相册",
+    "Scan your computer's pairing code and take photos to send to your Bots / 扫描电脑上的配对码，拍照发给 Bot / Сканировать код сопряжения на компьютере и делать фотографии для отправки Bot",
+  unlock: "Unlock to confirm a sensitive action / 解锁以确认敏感操作 / Разблокировать телефон для подтверждения важного действия",
+  photosAdd: "Save images from your conversations to Photos / 把对话里的图片存到相册 / Сохранять изображения из диалогов в галерею",
   // Read only after the owner turns on "Photos and videos" for a paired computer.
   // iOS has one photo-library text for both: the picker and Bot reads.
   photos:
-    "Pick photos to send to your Bots, and let Bots on your paired computer view photos you allow when you turn this on / 选照片发给 Bot；在你打开开关后，让已配对电脑上的 Bot 查看你允许的照片",
+    "Pick photos to send to your Bots, and let Bots on your paired computer view photos you allow when you turn this on / 选照片发给 Bot；在你打开开关后，让已配对电脑上的 Bot 查看你允许的照片 / Выбирать фотографии для отправки Bot и разрешать Bot на сопряжённом компьютере просматривать выбранные вами фотографии",
 };
 export const zh = {
   ...baseZh,
@@ -70,6 +71,7 @@ export const en: Record<MobileKey, string> = {
   ...redesignEn,
   ...todosEn,
 };
+export const ru: Record<MobileKey, string> = { ...en, ...ruOverrides };
 export type TextVars = Record<string, string | number>;
 export function formatText(text: string, vars?: TextVars) {
   if (!vars) return text;

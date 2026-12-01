@@ -49,7 +49,7 @@ export const STARTUP_LABEL_KEYS = [
 ] as const satisfies readonly TranslationKey[];
 export type StartupLabelKey = (typeof STARTUP_LABEL_KEYS)[number];
 export type StartupLabels = Readonly<Record<StartupLabelKey, string>>;
-export type StartupLabelTables = Readonly<{ zh: StartupLabels; en: StartupLabels }>;
+export type StartupLabelTables = Readonly<{ zh: StartupLabels; en: StartupLabels; ru: StartupLabels }>;
 export type StartupTranslate = (
   key: StartupLabelKey,
   vars?: Readonly<Record<string, string | number>>,
@@ -70,8 +70,8 @@ export function pickStartupLabels(table: Readonly<Record<StartupLabelKey, string
 /** Trust boundary for the preload: exact keys, bounded plain strings. */
 export function parseStartupLabels(value: unknown): StartupLabelTables | null {
   if (!value || typeof value !== "object") return null;
-  const tables: Partial<Record<"zh" | "en", StartupLabels>> = {};
-  for (const language of ["zh", "en"] as const) {
+  const tables: Partial<Record<"zh" | "en" | "ru", StartupLabels>> = {};
+  for (const language of ["zh", "en", "ru"] as const) {
     const table = (value as Record<string, unknown>)[language];
     if (!table || typeof table !== "object") return null;
     const entries = Object.entries(table);

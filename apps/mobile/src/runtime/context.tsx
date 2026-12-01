@@ -11,8 +11,8 @@ import {
   useSyncExternalStore,
 } from "react";
 import { AppState, Button, Platform, Text, View } from "react-native";
-import { en, formatText, type MobileKey, type TextVars, zh } from "../i18n/messages.ts";
-import { androidEn, androidZh } from "../i18n/sections/android.ts";
+import { en, formatText, type MobileKey, type TextVars, ru, zh } from "../i18n/messages.ts";
+import { androidEn, androidRu, androidZh } from "../i18n/sections/android.ts";
 import { useDisplay } from "../theme/display.tsx";
 import { useTheme } from "../theme/use-theme.ts";
 import { mobileOwner } from "./bootstrap.ts";
@@ -22,12 +22,23 @@ const Context = createContext<MobileRuntime | null>(null);
 /** The phone's own choice, or the system language when it follows the system. */
 export function useLanguage() {
   const locales = useLocales();
-  return resolveLanguage(useDisplay().prefs.language, locales[0]?.languageTag ?? "en");
+  const preference = useDisplay().prefs.language;
+  const systemLocale = locales[0]?.languageTag ?? "en";
+  if (preference === "ru") return "ru";
+  if (preference === "system" && systemLocale.toLowerCase().startsWith("ru")) return "ru";
+  return resolveLanguage(preference, systemLocale);
 }
 export function useText() {
   const language = useLanguage();
-  const android = Platform.OS === "android" ? (language === "zh" ? androidZh : androidEn) : {};
-  const table = language === "zh" ? zh : en;
+  const android =
+    Platform.OS === "android"
+      ? language === "zh"
+        ? androidZh
+        : language === "ru"
+          ? androidRu
+          : androidEn
+      : {};
+  const table = language === "zh" ? zh : language === "ru" ? ru : en;
   return (key: MobileKey, vars?: TextVars) => formatText(android[key] ?? table[key], vars);
 }
 export function useStatusText() {
@@ -53,7 +64,9 @@ export function useStatusText() {
   return (status: string) => t(keys[status] ?? "status");
 }
 export function useSharedText() {
-  return createTranslator(useLanguage());
+  const language = useLanguage();
+  // Shared and phone-owned UI now follow the same persisted language preference.
+  return createTranslator(language);
 }
 export function useRuntime() {
   const value = useContext(Context);
@@ -145,7 +158,8 @@ export function MobileProvider({ children }: { children: ReactNode }) {
         return;
       }
       await current.setForeground(AppState.currentState === "active");
-      current.setLanguage(languageRef.current);
+      // RemoteSessionUpdateSchema still accepts zh/en only; native service text reads languageRef directly.
+      current.setLanguage(languageRef.current === "ru" ? "en" : languageRef.current);
       if (!disposed) setRuntime(current);
       else await release();
     };
@@ -215,7 +229,7 @@ export function MobileProvider({ children }: { children: ReactNode }) {
     };
   }, [retry]);
   useEffect(() => {
-    runtime?.setLanguage(language);
+    runtime?.setLanguage(language === "ru" ? "en" : language);
   }, [runtime, language]);
   if (!runtime)
     return (

@@ -1,14 +1,14 @@
 import { isTaskRegisteredAsync } from "expo-task-manager";
 import { Platform } from "react-native";
 import { pibotAndroid } from "../../modules/pibot-android/index.ts";
-import { en, type MobileKey, zh } from "../i18n/messages.ts";
+import { en, type MobileKey, ru, zh } from "../i18n/messages.ts";
 import type { LinkService } from "./runtime.ts";
 
 /**
  * Android only: the remote-control foreground service of the local module.
  * Absent on iOS and in builds without the module; the background grace applies there.
  */
-export function nativeLinkService(language: () => "zh" | "en"): LinkService | undefined {
+export function nativeLinkService(language: () => "zh" | "en" | "ru"): LinkService | undefined {
   const android = Platform.OS === "android" ? pibotAndroid : null;
   if (!android) return undefined;
   return {
@@ -21,7 +21,10 @@ export function nativeLinkService(language: () => "zh" | "en"): LinkService | un
     update: (text) => android.updateLinkService(text.title, text.body, text.channel),
     stop: () => android.stopLinkService(),
     text(state, computerName) {
-      const t = (key: MobileKey) => (language() === "zh" ? zh : en)[key];
+      const t = (key: MobileKey) => {
+        const selected = language();
+        return (selected === "zh" ? zh : selected === "ru" ? ru : en)[key];
+      };
       return {
         title: t(
           state === "online"

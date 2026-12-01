@@ -15,14 +15,12 @@ import { useStartupTheme } from "./startup-theme.ts";
 // pulls the full translation tables and the shared schema chunk into the first paint. Text comes
 // from the label tables the GUI main process read from @pibot/i18n.
 
-type Language = "zh" | "en";
+type Language = "zh" | "en" | "ru";
 /** Same rule as @pibot/i18n resolveLanguage, kept local for the reason above. */
 function resolveLanguage(setting: "system" | Language, systemLocale: string): Language {
-  return setting === "system"
-    ? systemLocale.toLowerCase().startsWith("zh")
-      ? "zh"
-      : "en"
-    : setting;
+  if (setting !== "system") return setting;
+  const locale = systemLocale.toLowerCase();
+  return locale.startsWith("zh") ? "zh" : locale.startsWith("ru") ? "ru" : "en";
 }
 
 /** Startup phases are identifiers; group them into the few steps a user can act on. */

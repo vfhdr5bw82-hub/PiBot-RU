@@ -9,6 +9,11 @@ import {
 } from "@pibot/browser-contract";
 import { browserScreenshotErrors } from "@pibot/browser-contract/i18n";
 
+const locale = navigator.language.toLowerCase();
+const screenshotErrors = browserScreenshotErrors[
+  locale.startsWith("ru") ? "ru" : locale.startsWith("zh") ? "zh" : "en"
+];
+
 const GROUP_COLOR = "purple";
 /** The toolbar badge while a Bot works: Chrome takes a literal colour, not a theme token. */
 const BADGE_COLOR = "#9159FE";
@@ -289,7 +294,7 @@ async function handle(method: string, raw: unknown): Promise<unknown> {
     if (active[0]?.id !== tabId)
       error(
         "browser_screenshot_tab_inactive",
-        browserScreenshotErrors.en.browser_screenshot_tab_inactive,
+        screenshotErrors.browser_screenshot_tab_inactive,
       );
     const window = await chrome.windows.get(selected.windowId);
     // A minimized window paints nothing: restore it without focus, give it a frame, then capture.
@@ -348,7 +353,7 @@ async function captureVisibleTab(windowId: number, tabId: number): Promise<strin
       )
         error(
           "browser_screenshot_restricted",
-          browserScreenshotErrors.en.browser_screenshot_restricted,
+          screenshotErrors.browser_screenshot_restricted,
         );
       if (/rate|quota|throttle|max.*second/.test(lower) && attempt === 0) {
         await new Promise((resolve) => setTimeout(resolve, 250));
@@ -357,17 +362,17 @@ async function captureVisibleTab(windowId: number, tabId: number): Promise<strin
       if (/visible|obscur|focus|window/.test(lower))
         error(
           "browser_screenshot_window_obscured",
-          browserScreenshotErrors.en.browser_screenshot_window_obscured,
+          screenshotErrors.browser_screenshot_window_obscured,
         );
       error(
         "browser_screenshot_unavailable",
-        browserScreenshotErrors.en.browser_screenshot_unavailable,
+        screenshotErrors.browser_screenshot_unavailable,
       );
     }
   }
   error(
     "browser_screenshot_unavailable",
-    browserScreenshotErrors.en.browser_screenshot_unavailable,
+    screenshotErrors.browser_screenshot_unavailable,
   );
 }
 /** Width and height from a JPEG's start-of-frame marker, without decoding the image. */

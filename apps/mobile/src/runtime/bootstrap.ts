@@ -20,7 +20,7 @@ function createOwner() {
   let refs = 0;
   let closing: Promise<void> = Promise.resolve();
   return {
-    async acquire(language: () => "zh" | "en") {
+    async acquire(language: () => "zh" | "en" | "ru") {
       refs++;
       current ??= closing.then(async () => {
         const data = await openLocalData();
@@ -42,7 +42,8 @@ function createOwner() {
           nativeLinkService(language),
         );
         try {
-          runtime.setLanguage(language());
+          // The remote-session contract still accepts zh/en only; native service copy reads ru separately.
+          runtime.setLanguage(language() === "ru" ? "en" : language());
           await runtime.setForeground(AppState.currentState === "active");
           await runtime.initialize();
           return runtime;

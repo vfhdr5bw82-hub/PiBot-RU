@@ -129,9 +129,9 @@ export function createWindow(options: {
           (await options.systemLocale) ?? app.getPreferredSystemLanguages()[0] ?? app.getLocale()
         );
       if (action === "labels") {
-        // Loaded on demand: the window must not wait for both translation tables.
-        const { en, zh } = await import("@pibot/i18n");
-        return { zh: pickStartupLabels(zh), en: pickStartupLabels(en) };
+        // Loaded on demand: the window must not wait for the full translation tables.
+        const { en, zh, ru } = await import("@pibot/i18n");
+        return { zh: pickStartupLabels(zh), en: pickStartupLabels(en), ru: pickStartupLabels(ru) };
       }
       if (action === "read") return await snapshot.read();
       if (action === "save") {

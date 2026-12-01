@@ -2,14 +2,16 @@ export { localizedPlanStepTitle } from "@pibot/teams-contract/i18n";
 
 import { imageErrorKey } from "@pibot/images-contract/i18n";
 import { en } from "./en.ts";
+import { ru } from "./ru.ts";
 import { type TranslationKey, zh } from "./zh.ts";
 
 export type { ManagedResourceKey } from "@pibot/workspaces-contract/i18n";
 export { en } from "./en.ts";
+export { ru } from "./ru.ts";
 export { isolationReasonText } from "./isolation.ts";
 export { type TranslationKey, type TranslationTable, zh } from "./zh.ts";
 
-export type Language = "zh" | "en";
+export type Language = "zh" | "en" | "ru";
 export type LanguageSetting = Language | "system";
 export type TranslationVars = Readonly<Record<string, string | number>>;
 
@@ -17,24 +19,31 @@ export function resolveLanguage(setting: LanguageSetting, systemLocale: string):
   return setting === "system"
     ? systemLocale.toLowerCase().startsWith("zh")
       ? "zh"
-      : "en"
+      : systemLocale.toLowerCase().startsWith("ru")
+        ? "ru"
+        : "en"
     : setting;
 }
 
-// Hermes on Android has no Intl.PluralRules (the phone crashed on every receipt line); zh has
-// no plural forms and en only distinguishes exactly 1.
+// Hermes on Android has no Intl.PluralRules (the phone crashed on every receipt line). Russian
+// categories use Intl when available; untranslated plural forms fall back to the English table.
 function pluralCategory(language: Language, count: number): string {
   if (typeof Intl !== "undefined" && typeof Intl.PluralRules === "function")
     return new Intl.PluralRules(language).select(count);
-  return language === "en" && count === 1 ? "one" : "other";
+  return count === 1 ? "one" : "other";
 }
 
 // Renderer and tray menus can use different translators without shared mutable state.
 export function t(key: TranslationKey, vars?: TranslationVars, language: Language = "en"): string {
-  const table = { zh, en }[language];
+  const table = { zh, en, ru }[language];
   const pluralKey =
     typeof vars?.count === "number" && Object.hasOwn(table, `${key}.one`)
-      ? `${key}.${pluralCategory(language, vars.count)}`
+      ? (() => {
+          const localized = `${key}.${pluralCategory(language, vars.count)}`;
+          if (Object.hasOwn(table, localized)) return localized;
+          const fallback = `${key}.${pluralCategory("en", vars.count)}`;
+          return Object.hasOwn(table, fallback) ? fallback : key;
+        })()
       : key;
   const template = table[Object.hasOwn(table, pluralKey) ? (pluralKey as TranslationKey) : key];
   return template.replace(
